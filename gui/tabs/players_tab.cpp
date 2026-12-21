@@ -623,6 +623,11 @@ namespace PlayersTab {
                 {
                     if (State.DisableMeetings && IsHost()) ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Meetings have been disabled.");
                     GameOptions options;
+                    if (IsInGame()) {
+                        bool isPetting = PetPlayer::IsActiveFor(selectedPlayer.get_PlayerControl());
+                        if (AnimatedButton(isPetting ? "Stop Petting" : "Pet Player"))
+                            PetPlayer::Toggle(selectedPlayer.get_PlayerControl());
+                    }
                     if (IsInGame() && !GetPlayerData(*Game::pLocalPlayer)->fields.IsDead && (!State.DisableMeetings || !IsHost())) { //Player selection doesn't matter
                         if (!State.InMeeting) {
                             if (AnimatedButton("Call Meeting")) {
