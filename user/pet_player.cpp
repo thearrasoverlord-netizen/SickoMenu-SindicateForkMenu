@@ -20,26 +20,6 @@ namespace PetPlayer {
             return *Game::pLocalPlayer;
         }
 
-        void SendPetRpc(PlayerControl* local, Vector2 playerPosition, Vector2 petPosition) {
-            if (local == nullptr || local->fields.MyPhysics == nullptr || Game::pAmongUsClient == nullptr || *Game::pAmongUsClient == nullptr)
-                return;
-
-            auto physics = local->fields.MyPhysics;
-            auto writer = InnerNetClient_StartRpcImmediately(
-                (InnerNetClient*)(*Game::pAmongUsClient),
-                physics->fields._.NetId,
-                (uint8_t)RpcCalls__Enum::Pet,
-                SendOption__Enum::Reliable,
-                -1,
-                nullptr
-            );
-            if (writer == nullptr) return;
-
-            NetHelpers_WriteVector2(playerPosition, writer, nullptr);
-            NetHelpers_WriteVector2(petPosition, writer, nullptr);
-            InnerNetClient_FinishRpcImmediately((InnerNetClient*)(*Game::pAmongUsClient), writer, nullptr);
-        }
-
         void SendCancelPetRpc(PlayerControl* local) {
             if (local == nullptr || local->fields.MyPhysics == nullptr || Game::pAmongUsClient == nullptr || *Game::pAmongUsClient == nullptr)
                 return;
