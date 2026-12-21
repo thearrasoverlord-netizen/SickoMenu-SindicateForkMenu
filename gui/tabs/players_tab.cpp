@@ -1367,6 +1367,11 @@ namespace PlayersTab {
                 }
 
                 if (openTrolling && selectedPlayer.has_value()) {
+                    if (IsInGame()) {
+                        bool isPetting = PetPlayer::IsActiveFor(selectedPlayer.get_PlayerControl());
+                        if (AnimatedButton(isPetting ? "Stop Petting" : "Pet Player"))
+                            PetPlayer::Toggle(selectedPlayer.get_PlayerControl());
+                    }
                     if ((IsHost() && IsInGame()) || !State.SafeMode) {
                         if (AnimatedButton("Send Blank Chat As")) {
                             for (auto p : selectedPlayers) {
