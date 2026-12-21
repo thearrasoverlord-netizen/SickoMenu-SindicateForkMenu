@@ -112,8 +112,9 @@ namespace PetPlayer {
             physics != local->fields.MyPhysics)
             return;
 
+        auto localData = GetPlayerData(local);
         if (!IsInGame() || State.InMeeting || State.PanicMode || State.TempPanicMode ||
-            local->fields.IsDead || local->fields.inVent ||
+            localData == nullptr || localData->fields.IsDead || local->fields.inVent ||
             local->fields.cosmetics == nullptr || local->fields.cosmetics->fields.currentPet == nullptr) {
             Stop();
             return;
