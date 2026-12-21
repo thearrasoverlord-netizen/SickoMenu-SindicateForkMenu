@@ -16,6 +16,7 @@ void dPlayerPhysics_FixedUpdate(PlayerPhysics* __this, MethodInfo* method)
 		app::PlayerPhysics_FixedUpdate(__this, method);
 	}*/
 	try {
+		PetPlayer::Update(__this);
 		auto player = __this->fields.myPlayer;
 		auto playerData = GetPlayerData(player);
 		auto localData = GetPlayerData(*Game::pLocalPlayer);
