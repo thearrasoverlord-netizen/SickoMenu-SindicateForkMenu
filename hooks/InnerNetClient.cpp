@@ -2,6 +2,7 @@
 #include "_hooks.h"
 #include "utility.h"
 #include "state.hpp"
+#include "pet_player.hpp"
 #include "game.h"
 #include "logger.h"
 #include "utility.h"
