@@ -91,7 +91,7 @@ namespace PetPlayer {
 
         Stop();
 
-        if (!IsInGame() || State.InMeeting || State.PanicMode || State.TempPanicMode ||
+        if (!(IsInGame() || IsInLobby()) || State.InMeeting || State.PanicMode || State.TempPanicMode ||
             local->fields.cosmetics == nullptr || local->fields.cosmetics->fields.currentPet == nullptr ||
             local->fields.MyPhysics == nullptr)
             return;
@@ -113,7 +113,7 @@ namespace PetPlayer {
             return;
 
         auto localData = GetPlayerData(local);
-        if (!IsInGame() || State.InMeeting || State.PanicMode || State.TempPanicMode ||
+        if (!(IsInGame() || IsInLobby()) || State.InMeeting || State.PanicMode || State.TempPanicMode ||
             localData == nullptr || localData->fields.IsDead || local->fields.inVent ||
             local->fields.cosmetics == nullptr || local->fields.cosmetics->fields.currentPet == nullptr) {
             Stop();
