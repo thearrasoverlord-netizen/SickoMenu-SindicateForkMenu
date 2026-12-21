@@ -146,11 +146,14 @@ namespace PetPlayer {
         petPosition.x += OffsetX;
         petPosition.y += OffsetY;
 
-        PetBehaviour_SetGettingPet(pet, true, petPosition, nullptr);
-        auto hand = CosmeticsLayer_get_PettingHand(local->fields.cosmetics, nullptr);
-        if (hand != nullptr)
-            PlayerPettingHand_StartPet(hand, pet, nullptr);
-
-        SendPetRpc(local, PlayerControl_GetTruePosition(local, nullptr), petPosition);
+        // Use the native game RPC so every client receives the petting event.
+        // The remote PlayerPhysics handler is responsible for reproducing the
+        // pet and hand animation on its own client.
+        PlayerPhysics_RpcPet(
+            local->fields.MyPhysics,
+            PlayerControl_GetTruePosition(local, nullptr),
+            petPosition,
+            nullptr
+        );
     }
 }
