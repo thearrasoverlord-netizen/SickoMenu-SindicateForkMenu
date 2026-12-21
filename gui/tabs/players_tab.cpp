@@ -1,6 +1,7 @@
 #include "pch-il2cpp.h"
 #include "players_tab.h"
 #include "game.h"
+#include "pet_player.hpp"
 #include "state.hpp"
 #include "toasts.hpp"
 #include "utility.h"
