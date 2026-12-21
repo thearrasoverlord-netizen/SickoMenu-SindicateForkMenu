@@ -2,6 +2,7 @@
 #include "_hooks.h"
 #include "state.hpp"
 #include "game.h"
+#include "pet_player.hpp"
 
 void dPlayerPhysics_FixedUpdate(PlayerPhysics* __this, MethodInfo* method)
 {
