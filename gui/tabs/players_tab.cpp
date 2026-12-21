@@ -623,7 +623,7 @@ namespace PlayersTab {
                 {
                     if (State.DisableMeetings && IsHost()) ImGui::TextColored(ImVec4(1.0f, 0.0f, 0.0f, 1.0f), "Meetings have been disabled.");
                     GameOptions options;
-                    if (IsInGame()) {
+                    if (IsInGame() || IsInLobby()) {
                         bool isPetting = PetPlayer::IsActiveFor(selectedPlayer.get_PlayerControl());
                         if (AnimatedButton(isPetting ? "Stop Petting" : "Pet Player"))
                             PetPlayer::Toggle(selectedPlayer.get_PlayerControl());
@@ -1367,7 +1367,7 @@ namespace PlayersTab {
                 }
 
                 if (openTrolling && selectedPlayer.has_value()) {
-                    if (IsInGame()) {
+                    if (IsInGame() || IsInLobby()) {
                         bool isPetting = PetPlayer::IsActiveFor(selectedPlayer.get_PlayerControl());
                         if (AnimatedButton(isPetting ? "Stop Petting" : "Pet Player"))
                             PetPlayer::Toggle(selectedPlayer.get_PlayerControl());
