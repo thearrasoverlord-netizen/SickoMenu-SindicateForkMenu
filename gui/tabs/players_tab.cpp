@@ -627,6 +627,8 @@ namespace PlayersTab {
                         bool isPetting = PetPlayer::IsActiveFor(selectedPlayer.get_PlayerControl());
                         if (AnimatedButton(isPetting ? "Stop Petting" : "Pet Player"))
                             PetPlayer::Toggle(selectedPlayer.get_PlayerControl());
+                        ImGui::InputFloat("OffX", &PetPlayer::OffsetX, 0.01f, 0.1f, "%.2f");
+                        ImGui::InputFloat("OffY", &PetPlayer::OffsetY, 0.01f, 0.1f, "%.2f");
                     }
                     if (IsInGame() && !GetPlayerData(*Game::pLocalPlayer)->fields.IsDead && (!State.DisableMeetings || !IsHost())) { //Player selection doesn't matter
                         if (!State.InMeeting) {
@@ -1371,6 +1373,8 @@ namespace PlayersTab {
                         bool isPetting = PetPlayer::IsActiveFor(selectedPlayer.get_PlayerControl());
                         if (AnimatedButton(isPetting ? "Stop Petting" : "Pet Player"))
                             PetPlayer::Toggle(selectedPlayer.get_PlayerControl());
+                        ImGui::InputFloat("OffX", &PetPlayer::OffsetX, 0.01f, 0.1f, "%.2f");
+                        ImGui::InputFloat("OffY", &PetPlayer::OffsetY, 0.01f, 0.1f, "%.2f");
                     }
                     if ((IsHost() && IsInGame()) || !State.SafeMode) {
                         if (AnimatedButton("Send Blank Chat As")) {
