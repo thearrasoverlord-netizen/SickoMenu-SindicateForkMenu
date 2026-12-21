@@ -5,6 +5,9 @@
 #include "utility.h"
 
 namespace PetPlayer {
+    float OffsetX = 0.0f;
+    float OffsetY = 0.0f;
+
     namespace {
         constexpr float PET_DELAY = 0.60f;
         Game::PlayerId targetPlayerId = Game::NoPlayerId;
@@ -140,6 +143,8 @@ namespace PetPlayer {
         Vector2 targetPosition = PlayerControl_GetTruePosition(target, nullptr);
         Vector2 petPosition = targetPosition;
         petPosition.y -= pet->fields.yOffset * 2.0f;
+        petPosition.x += OffsetX;
+        petPosition.y += OffsetY;
 
         PetBehaviour_SetGettingPet(pet, true, petPosition, nullptr);
         auto hand = CosmeticsLayer_get_PettingHand(local->fields.cosmetics, nullptr);
